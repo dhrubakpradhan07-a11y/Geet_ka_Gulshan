@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>गीतों का गुलशन</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="scene">
+  <div class="sky"></div>
+  <div class="sun"></div>
+  <div class="clouds"></div>
+  <div class="mountains mountains--far"></div>
+  <div class="mountains mountains--near"></div>
+  <div class="figure" aria-hidden="true"></div>
+  <div class="ground"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="brand">
+    <h1 lang="hi">गीतों का गुलशन</h1>
+    <p class="brand__sub">a garden of songs</p>
+  </header>
+
+  <main class="radio" id="radio">
+
+    <div class="radio__top-row">
+      <button id="connectBtn" class="pill-btn">
+        <span class="pill-dot" id="connectDot"></span>
+        <span id="connectLabel">Connect Spotify</span>
+      </button>
+
+      <button id="settingsBtn" class="icon-btn" type="button" aria-label="Spotify app settings" title="Spotify app settings">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.4"/><path d="M19.4 13.5a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V19.4a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H4.6a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 6.2 8.6a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H10.6A1.65 1.65 0 0 0 11.6 2.6V2.5a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V8.4a1.65 1.65 0 0 0 1.51 1H21.5a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <form id="playlistForm" class="playlist-form hidden" autocomplete="off">
+        <input id="playlistInput" type="text" placeholder="Paste a Spotify playlist link…" />
+        <button id="loadPlaylistBtn" type="submit" class="pill-btn pill-btn--small">Load</button>
+      </form>
+    </div>
+
+    <div class="modal-overlay hidden" id="settingsOverlay">
+      <div class="modal">
+        <h2>Local testing login</h2>
+        <p class="modal__text">
+          This panel is only for trying the site out on your own machine.
+          For the live site, put your Client ID in <strong>config.js</strong>
+          once — real visitors will never see this panel.
+        </p>
+        <p class="modal__text">
+          Spotify won't accept a <code>file:///</code> address, so serve
+          this folder first — e.g. run <code>python -m http.server 5500</code>
+          in this folder, then open it at the address below.
+        </p>
+        <ol class="modal__steps">
+          <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> and log in with your Spotify account.</li>
+          <li>Click <strong>Create app</strong>. Name it anything (e.g. "गीतों का गुलशन").</li>
+          <li>In <strong>Redirect URIs</strong>, add exactly this address:</li>
+        </ol>
+        <div class="copy-row">
+          <input id="redirectUriField" type="text" readonly />
+          <button id="copyRedirectBtn" type="button" class="pill-btn pill-btn--small">Copy</button>
+        </div>
+        <ol class="modal__steps" start="4">
+          <li>Check the <strong>Web Playback SDK</strong> box, save the app.</li>
+          <li>Open the app, click <strong>Settings</strong>, copy the <strong>Client ID</strong>, paste it below.</li>
+        </ol>
+        <label class="modal__label" for="clientIdField">Spotify Client ID (this device only)</label>
+        <input id="clientIdField" type="text" placeholder="e.g. 8f7a2c1b9e4d4a3fa1c8b2e7d6f5a0c9" />
+        <p class="modal__note">Saved only in this browser — never sent anywhere but Spotify.</p>
+        <div class="modal__actions">
+          <button id="settingsCancelBtn" type="button" class="pill-btn pill-btn--ghost">Cancel</button>
+          <button id="settingsSaveBtn" type="button" class="pill-btn">Save &amp; log in</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="radio__shell">
+
+      <div class="screw screw--tl"></div>
+      <div class="screw screw--tr"></div>
+
+      <!-- TOP SCREEN: now playing -->
+      <section class="screen screen--top" id="nowPlayingScreen">
+        <div class="album-art" id="albumArt">
+          <div class="album-art__glow"></div>
+          <svg class="album-art__note" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </div>
+
+        <div class="now-playing-info">
+          <div class="marquee"><span id="trackName">No track loaded</span></div>
+          <div class="artist" id="artistName">Connect Spotify to begin</div>
+          <div class="eq" id="eq" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM SCREEN: rotating disc + playlist -->
+      <section class="screen screen--bottom" id="playlistScreen">
+        <div class="disc-wrap">
+          <div class="disc" id="disc">
+            <div class="disc__sheen"></div>
+            <div class="disc__label" id="discLabel"></div>
+            <div class="disc__hole"></div>
+          </div>
+        </div>
+
+        <ul class="playlist" id="playlistList">
+          <li class="playlist__empty">Your playlist will appear here</li>
+        </ul>
+      </section>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="phys-btn phys-btn--prev" id="prevBtn" aria-label="Previous track" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+
+        <div class="knob-wrap">
+          <div class="knob" id="knob">
+            <div class="knob__ticks" aria-hidden="true"></div>
+            <div class="knob__ring" id="knobRing">
+              <div class="knob__indicator"></div>
+            </div>
+            <button class="knob__center" id="playPauseBtn" aria-label="Play or pause" type="button">
+              <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" hidden><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+          </div>
+          <span class="knob__label">VOL</span>
+        </div>
+
+        <button class="phys-btn phys-btn--next" id="nextBtn" aria-label="Next track" type="button">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 6v12l8.5-6z"/></svg>
+        </button>
+      </div>
+
+      <p class="status" id="statusLine">not connected</p>
+    </div>
+  </main>
+</div>
+
+<script src="https://sdk.scdn.co/spotify-player.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
